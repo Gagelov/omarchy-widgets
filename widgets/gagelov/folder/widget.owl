@@ -1,9 +1,9 @@
-widget "folder-empty-2" {
+widget "folder" {
   // A folder like home's own: a 2×2 grid of icons on the tile, and a tap opens a panel of the apps right under it,
   // over home, growing out of the tile and fading in. Tapping outside it or Back closes it, as a native folder does.
   // In the open folder an icon dragged across the grid takes the place it's let go on, the rest closing up around it;
   // the ✕ on an icon takes it out, and a long hold on an empty spot offers to add an app. The order and the apps stay.
-  meta { description: "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"; version: "1.3"; license: "MIT"; category: "home"; owl: 29 }
+  meta { description: "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"; version: "1.4"; license: "MIT"; category: "home"; owl: 29 }
   size: 1x1
   padding: 4
   // A tap can come at any moment, and the panel starts on the next frame the tile draws: at one frame a second that
@@ -19,7 +19,8 @@ widget "folder-empty-2" {
 
   source d = android.drawer
 
-  // The folder's name, under the tile and on its panel; the ✎ in the panel changes it, and it stays.
+  // The folder's name, under the tile and on its panel; the ✎ in the panel changes it, and it stays. Empty is a
+  // folder with no name.
   state title = "" persist
   // Renaming: the field is up while `renaming`, and `draft` is what is typed in it.
   state renaming = false
@@ -275,9 +276,9 @@ widget "folder-empty-2" {
           fill: width
           align: center
           if renaming {
-            // The name's field: Enter or "done" keeps what is typed, and an empty name keeps the old one.
-            Input { weight: 1; text: draft; placeholder: get(str, "rename", "folder name"); fontSize: 14; underline: false; onChange: draft = value; onSubmit: { if len(trim(draft)) > 0 { title = trim(draft) }; renaming = false } }
-            Text { text: get(str, "done", "done"); fontSize: 13; color: accent; padding: [8, 2]; onTap: { if len(trim(draft)) > 0 { title = trim(draft) }; renaming = false } }
+            // The name's field: Enter or "done" keeps what is typed, the empty text too, which leaves no name.
+            Input { weight: 1; text: draft; placeholder: get(str, "rename", "folder name"); fontSize: 14; underline: false; onChange: draft = value; onSubmit: { title = trim(draft); renaming = false } }
+            Text { text: get(str, "done", "done"); fontSize: 13; color: accent; padding: [8, 2]; onTap: { title = trim(draft); renaming = false } }
           } else {
             Text { text: title; style: small; color: muted; weight: 1; maxLines: 1 }
             Text { text: "✎"; style: body; color: muted; padding: [8, 2, 4, 2]; onTap: { renaming = true; draft = title } }
