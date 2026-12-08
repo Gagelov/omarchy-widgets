@@ -3,7 +3,7 @@ widget "simple-folder" {
   // over home, growing out of the tile and fading in. Tapping outside it or Back closes it, as a native folder does.
   // In the open folder an icon dragged across the grid takes the place it's let go on, the rest closing up around it;
   // the ✕ on an icon takes it out, and a long hold on an empty spot offers to add an app. The order and the apps stay.
-  meta { description: "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"; version: "1.0.0"; license: "MIT"; category: "home"; owl: 29 }
+  meta { description: "A folder like home's own: a 2×2 grid of app icons, a tap opens a panel of the apps under the tile; drag icons to reorder, ✕ to remove, hold an empty spot to add"; version: "1.0.1"; license: "MIT"; category: "home"; owl: 29 }
   size: 1x1
   padding: 4
   // A tap can come at any moment, and the panel starts on the next frame the tile draws: at one frame a second that
@@ -130,7 +130,8 @@ widget "simple-folder" {
         }
         onTap: {
           open = false; closing = true; closingFrames = 0; addOpen = false; picking = false; q = ""; dragging = -1
-          if a.key { androidApp(a.key) } else { androidApp(a.pkg) }
+          // A drawer key opens with open(), as the drawer itself opens it; androidApp() doesn't know those keys.
+          if a.key { open(a.key) } else { androidApp(a.pkg) }
         }
         FolderIcon { a: a; size: 48 }
         Text { text: a.name ?? ""; style: small; align: center; maxLines: 1 }
