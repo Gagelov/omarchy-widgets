@@ -1,4 +1,4 @@
-widget "folder" {
+widget "simple-folder" {
   // A folder like home's own: a 2×2 grid of icons on the tile, and a tap opens a panel of the apps right under it,
   // over home, growing out of the tile and fading in. Tapping outside it or Back closes it, as a native folder does.
   // In the open folder an icon dragged across the grid takes the place it's let go on, the rest closing up around it;
